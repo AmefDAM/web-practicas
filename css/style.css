@@ -28,6 +28,23 @@ body {
 body.de-omnibus {
     background-color: #EADCCB;
 }
+/* Textura de fondo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../assets/img/background/Vintage\ Beige\ Circuit\ Board\ Pattern.png");
+    background-size: 500px;
+    background-position: center;
+    background-repeat: repeat;
+
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+    z-index: -1;
+}
 
 /* ==========================
    2. HEADER
