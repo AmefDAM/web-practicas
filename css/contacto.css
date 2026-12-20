@@ -1,23 +1,189 @@
 
 /* ==========================
-   1. PÁGINA DE CONTACTO
+   0. FUENTES
+   ========================== */
+
+@font-face {
+    font-family: Orbitron;
+    src: url("../assets/font/orbitron/Orbitron-VariableFont_wght.ttf");
+}
+
+@font-face {
+    font-family: OriginTech;
+    src: url("../assets/font/origin-tech/OriginTech.ttf");
+}
+
+@font-face {
+    font-family: SpaceGrotesk;
+    src: url("../assets/font/space-grotesk/SpaceGrotesk.ttf");
+}
+
+/* ==========================
+   1. ESTRUCTURA GENERAL
+   ========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F6F1EB;
+    color: #202B3C;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Textura de fondo */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../assets/img/background/Vintage Beige Circuit Board Pattern.png");
+    background-size: 500px;
+    background-position: center;
+    background-repeat: repeat;
+
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ==========================
+   2. HEADER
+   ========================== */
+
+.site-header {
+    color: #FFFFFF;
+    text-align: center;
+    padding: 40px 20px;
+    width: 100%;
+    min-height: 356px;
+
+    background-color: #273549;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Decoración de circuitos */
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 30%;
+
+    background-image: url("../assets/img/branding/circuit-white.svg");
+    background-size: contain;
+    background-position: right center;
+    background-repeat: no-repeat;
+
+    opacity: 0.18;
+    opacity: clamp(0, calc((100vw - 768px) / 6400px), 0.18);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Título */
+
+.cabecera {
+    font-family: OriginTech;
+    font-size: 4em;
+    margin-top: 0;
+}
+
+/* Logotipo */
+
+.cabecera::before {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 80px;
+
+    background-image: url("../assets/img/branding/amef-favicon-180.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin: 0 auto 5px;
+}
+
+/* ==========================
+   3. NAVEGACIÓN
+   ========================== */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-family: Orbitron;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 20px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 16px;
+
+    background-color: #364457;
+    color: #FFFFFF;
+
+    border-radius: 20px;
+    text-decoration: none;
+
+    transition: background-color 0.2s;
+}
+
+nav a:hover {
+    background-color: #7B3445;
+}
+
+nav a:focus-visible,
+a:focus-visible {
+    outline: 3px solid #7B3445;
+    outline-offset: 3px;
+}
+
+/* ==========================
+   4. PÁGINA DE CONTACTO
    ========================== */
 
 .contacto {
+    width: calc(100% - 40px);
     max-width: 750px;
+
     margin: 40px auto;
     padding: 35px;
-    box-sizing: border-box;
 
     background-color: #E3E8EF;
     border-radius: 16px;
 
     font-family: SpaceGrotesk;
     color: #202B3C;
+
+    flex: 1 0 auto;
 }
 
 /* ==========================
-   2. CABECERA
+   5. ENCABEZADO DEL CONTACTO
    ========================== */
 
 .contacto-header {
@@ -44,7 +210,7 @@
 }
 
 /* ==========================
-   3. CAMPOS DEL FORMULARIO
+   6. CAMPOS DEL FORMULARIO
    ========================== */
 
 #formulario-contacto {
@@ -68,7 +234,6 @@
 .form-grupo select,
 .form-grupo textarea {
     width: 100%;
-    box-sizing: border-box;
     padding: 13px 15px;
 
     border: 1px solid #C5CEDA;
@@ -82,6 +247,8 @@
 
     transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+/* Área de mensaje */
 
 .form-grupo textarea {
     resize: vertical;
@@ -99,7 +266,7 @@
 }
 
 /* ==========================
-   4. PRIVACIDAD
+   7. PRIVACIDAD
    ========================== */
 
 .form-privacidad {
@@ -114,10 +281,20 @@
 .form-privacidad input {
     margin-top: 4px;
     accent-color: #7B3445;
+    flex-shrink: 0;
+}
+
+.form-privacidad a {
+    color: #7B3445;
+    font-weight: bold;
+}
+
+.form-privacidad a:hover {
+    color: #364457;
 }
 
 /* ==========================
-   5. BOTÓN DE ENVÍO
+   8. BOTÓN DE ENVÍO
    ========================== */
 
 .btn-enviar {
@@ -133,6 +310,7 @@
     font-size: 0.9rem;
 
     cursor: pointer;
+
     transition: background-color 0.2s, transform 0.2s;
 }
 
@@ -153,7 +331,7 @@
 }
 
 /* ==========================
-   6. MENSAJES DE ESTADO
+   9. MENSAJES DE ESTADO
    ========================== */
 
 #estado-formulario {
@@ -162,16 +340,88 @@
 }
 
 /* ==========================
-   7. RESPONSIVE
+   10. FOOTER
    ========================== */
 
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 16px 20px;
+    margin-top: auto;
+
+    background-color: #202B3C;
+    color: #FFFFFF;
+
+    font-family: Orbitron;
+    font-size: 0.75em;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Enlaces del footer */
+
+.site-footer a {
+    color: #E3E8EF;
+    text-decoration: none;
+}
+
+.site-footer a:visited {
+    color: #D7C1C8;
+}
+
+.site-footer a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* ==========================
+   11. ADAPTACIÓN A MÓVILES
+   ========================== */
+
+@media (max-width: 768px) {
+
+    .cabecera {
+        font-size: 3em;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        padding: 16px;
+        text-align: center;
+    }
+}
+
 @media (max-width: 600px) {
+
     .contacto {
-        margin: 20px 12px;
+        width: calc(100% - 24px);
+        margin: 20px auto;
         padding: 22px;
     }
 
     .contacto-header h2 {
         font-size: 2rem;
+    }
+
+    .cabecera {
+        font-size: 2.3em;
+    }
+
+    .site-header {
+        min-height: auto;
+        padding: 30px 15px;
     }
 }
