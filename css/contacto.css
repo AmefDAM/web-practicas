@@ -1,0 +1,177 @@
+
+/* ==========================
+   1. PÁGINA DE CONTACTO
+   ========================== */
+
+.contacto {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px;
+    box-sizing: border-box;
+
+    background-color: #E3E8EF;
+    border-radius: 16px;
+
+    font-family: SpaceGrotesk;
+    color: #202B3C;
+}
+
+/* ==========================
+   2. CABECERA
+   ========================== */
+
+.contacto-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contacto-subtitulo {
+    font-family: Orbitron;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #7B3445;
+}
+
+.contacto-header h2 {
+    font-family: OriginTech;
+    font-size: 2.5rem;
+    margin: 12px 0;
+}
+
+.contacto-header p {
+    color: #596579;
+    line-height: 1.6;
+}
+
+/* ==========================
+   3. CAMPOS DEL FORMULARIO
+   ========================== */
+
+#formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-grupo label {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+
+    border: 1px solid #C5CEDA;
+    border-radius: 8px;
+
+    background-color: #FFFFFF;
+    color: #202B3C;
+
+    font-family: SpaceGrotesk;
+    font-size: 1rem;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-grupo textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* Estados de interacción */
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: #7B3445;
+    box-shadow: 0 0 0 3px rgba(123, 52, 69, 0.15);
+}
+
+/* ==========================
+   4. PRIVACIDAD
+   ========================== */
+
+.form-privacidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.form-privacidad input {
+    margin-top: 4px;
+    accent-color: #7B3445;
+}
+
+/* ==========================
+   5. BOTÓN DE ENVÍO
+   ========================== */
+
+.btn-enviar {
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #364457;
+    color: #FFFFFF;
+
+    font-family: Orbitron;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: #7B3445;
+    transform: translateY(-2px);
+}
+
+.btn-enviar:focus-visible {
+    outline: 3px solid #7B3445;
+    outline-offset: 3px;
+}
+
+.btn-enviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================
+   6. MENSAJES DE ESTADO
+   ========================== */
+
+#estado-formulario {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ==========================
+   7. RESPONSIVE
+   ========================== */
+
+@media (max-width: 600px) {
+    .contacto {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .contacto-header h2 {
+        font-size: 2rem;
+    }
+}

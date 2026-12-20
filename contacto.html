@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Amefdam's Site | Contacto</title>
+    <link rel="stylesheet" href="./css/contacto.css">
+</head>
+<body>
+    
+<section class="contacto" id="contacto">
+  <div class="contacto-container">
+
+    <div class="contacto-header">
+      <span class="contacto-subtitulo">CONTACTO</span>
+      <h2>¿Qué quieres decirme?</h2>
+      <p>
+        Cuéntame qué tienes en mente.
+        Estaré encantado de escucharte.
+      </p>
+    </div>
+
+    <form id="formulario-contacto">
+      <input
+      type="hidden"
+      name="_subject"
+      value="Nuevo mensaje desde mi web">
+
+      <div class="form-grupo">
+        <label for="nombre">Nombre completo</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Tu nombre"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-grupo">
+        <label for="email">Correo electrónico</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="tu@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-grupo">
+        <label for="telefono">Teléfono (opcional)</label>
+        <input
+          type="tel"
+          id="telefono"
+          name="telefono"
+          placeholder="Tu teléfono"
+          autocomplete="tel"
+        >
+      </div>
+
+      <div class="form-grupo">
+        <label for="asunto">Asunto</label>
+        <select id="asunto" name="asunto" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Informacion">Información general</option>
+          <option value="Sugerencia">Sugerencia</option>
+          <option value="Colaboracion">Colaboración</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="form-grupo">
+        <label for="mensaje">Mensaje</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="5"
+          placeholder="Escribe aquí tu mensaje..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-privacidad">
+        <input
+          type="checkbox"
+          id="privacidad"
+          name="privacidad"
+          required
+        >
+        <label for="privacidad">
+            He leído y acepto la
+            <a href="./privacidad.html" target="_blank">
+                política de privacidad
+            </a>.
+        </label>
+      </div>
+
+      <button type="submit" class="btn-enviar">
+        Enviar mensaje →
+      </button>
+
+      <p id="estado-formulario" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+</section>
+<script src="./js/contacto.js" defer></script>
+</body>
+</html>
